@@ -184,8 +184,8 @@ const FUND=DB.get('fund',null)||[
  {id:'f14',who:'Hellen Mutinda',adm:'CS2/0017',type:'Contribution',amt:1500,d:-4,note:'Trip deposit'},
  {id:'f15',who:'Brian Otieno',adm:'CS2/0005',type:'Contribution',amt:500,d:-3,note:'Registration fee'},
  {id:'f16',who:'Class Fund',adm:'—',type:'Expense',amt:1800,d:-2,note:'First-aid kit for trip'},
- {id:'f17',who:'George Njoroge',adm:'CS2/0018',type:'Contribution',amt:1500,d:-1,note:'Trip deposit'},
- {id:'f18',who:'Isaack Kimani',adm:'CS2/0019',type:'Contribution',amt:1500,d:0,note:'Trip deposit'},
+ {id:'f17',who:'Evans Mugendi',adm:'BTME/018J/2024',type:'Contribution',amt:1500,d:-1,note:'Trip deposit'},
+ {id:'f18',who:'Isaack Kimani',adm:'BTME/054J/2024',type:'Contribution',amt:1500,d:0,note:'Trip deposit'},
 ];
 let uploads=DB.get('uploads',[]);
 let roleOverrides=DB.get('roles',{});
