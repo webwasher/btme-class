@@ -7,13 +7,13 @@
 
 'use strict';
 /* =====================================================================
-   ClassHub — Diploma in Computer Science Year 2, Westview Technical
+   ClassHub — BACHELOR in Computer Science Year 3, Technical UNIVERSITY OF MOMBASA
    Training Institute. Demo build with sample data + localStorage.
    CONFIG — change these three lines to rebrand for any class.
 ===================================================================== */
-const CLASS_NAME='Diploma in Computer Science · Year 2';
-const COLLEGE='Westview Technical Training Institute';
-const INVITE_CODE='CS2-2026';
+const CLASS_NAME='BTME Year-2';
+const COLLEGE='TECHNICAL UNIVERSITY OF MOMBASA';
+const INVITE_CODE='BTME-2026';
 const UPLOAD_MAX_MB=10;
 const UPLOAD_TYPES=['pdf','doc','docx','ppt','pptx','jpg','jpeg','png','zip'];
 
