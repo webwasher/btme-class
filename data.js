@@ -13,7 +13,7 @@
 
 const CLASS_NAME='bachelor of technology in mechanical engineering · Year 3';
 const COLLEGE='technical university of mombasa';
-const INVITE_CODE='CS2-2026';
+const INVITE_CODE='BTME-2024';
 const UPLOAD_MAX_MB=10;
 const UPLOAD_TYPES=['pdf','doc','docx','ppt','pptx','jpg','jpeg','png','zip'];
 
@@ -32,6 +32,7 @@ function urgCls(due){const ms=due-Date.now();if(ms<0)return 'red';if(ms<48*3600e
 const dayKey=d=>((d.getDay()+6)%7); // Mon=0..Sun=6
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),2600);}
 function download(name,content,type){const b=new Blob([content],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Downloading '+name);}
+
 
 /* ---------- icons (feather-style inline SVG) ---------- */
 const P={
@@ -72,10 +73,10 @@ function ic(n,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" fil
 
 /* ---------- sample data ---------- */
 const UNITS={
- DCS2201:{code:'TMC 4315',name:'ENG. THERM. 2',lec:'Mr. OYUGI',email:'georoys77@gmail.com',phone:'+254 725 753 700',venue:'FET 109',topics:['Arrays, linked lists & complexity','Stacks & queues','Trees: BST, AVL, B-trees','Sorting & searching algorithms','Hash tables','Graphs & shortest paths']},
+ TMC4315:{code:'TMC 4315',name:'ENG. THERM. 2',lec:'Mr. OYUGI',email:'georoys77@gmail.com',phone:'+254 725 753 700',venue:'FET 109',topics:['Arrays, linked lists & complexity','Stacks & queues','Trees: BST, AVL, B-trees','Sorting & searching algorithms','Hash tables','Graphs & shortest paths']},
 
 
- DCS2202:{code:'DCS 2202',name:'Web Development',lec:'Ms. Lucy Achieng',email:'l.achieng@westview.ac.ke',phone:'+254 733 218 405',office:'Block C, Office 7',topics:['HTML5 & semantic markup','CSS: flexbox, grid, responsive design','JavaScript fundamentals','DOM & events','Forms, validation & accessibility','Intro to hosting & deployment']},
+ TMC4311:{code:'TMC 4311',name:'ENG. DESIGN 1',lec:'Mr. MUTIE',email:'l.achieng@westview.ac.ke',phone:'+254 733 218 405',venue:'MB 16',topics:['HTML5 & semantic markup','CSS: flexbox, grid, responsive design','JavaScript fundamentals','DOM & events','Forms, validation & accessibility','Intro to hosting & deployment']},
 
 
  DCS2203:{code:'DCS 2203',name:'Database Systems',lec:'Mr. James Kimani',email:'j.kimani@westview.ac.ke',phone:'+254 701 665 240',office:'Block B, Office 21',topics:['Relational model & ER diagrams','SQL: DDL, DML, joins','Normalization (1NF–3NF)','Transactions & concurrency','Indexes & query tuning','Intro to NoSQL']},
@@ -95,12 +96,27 @@ const UNITS={
 
 /* Timetable keyed Mon=1..Fri=5 as in JS getDay() */
 const TT_BASE={
- 1:[{s:'08:00',e:'10:00',u:'DCS2201',room:'B12',type:'Lecture'},{s:'10:00',e:'12:00',u:'DCS2203',room:'Lab 3',type:'Practical'},{s:'14:00',e:'16:00',u:'DCS2204',room:'B8',type:'Lecture'}],
- 2:[{s:'08:00',e:'10:00',u:'DCS2202',room:'Lab 1',type:'Practical'},{s:'11:00',e:'13:00',u:'DCS2205',room:'A2',type:'Lecture'},{s:'14:00',e:'16:00',u:'DCS2206',room:'B12',type:'Lecture'}],
- 3:[{s:'09:00',e:'12:00',u:'DCS2201',room:'Lab 2',type:'Practical'},{s:'14:00',e:'16:00',u:'DCS2202',room:'A4',type:'Lecture',status:'moved',note:'Moved to Fri 14:00–16:00, Room A2'},{s:'16:00',e:'18:00',u:'DCS2204',room:'B8',type:'Tutorial'}],
- 4:[{s:'08:00',e:'10:00',u:'DCS2203',room:'B12',type:'Lecture'},{s:'11:00',e:'13:00',u:'DCS2206',room:'Lab 4',type:'Practical'},{s:'14:00',e:'17:00',u:'DCS2205',room:'Lab 1',type:'Practical'}],
- 5:[{s:'09:00',e:'11:00',u:'DCS2204',room:'B8',type:'CAT'},{s:'11:00',e:'13:00',u:'DCS2201',room:'B12',type:'Lecture'},{s:'14:00',e:'16:00',u:'DCS2202',room:'A2',type:'Lecture',note:'Rescheduled from Wed'}],
+ 1:[{s:'07:00',e:'10:00',u:'TMC4315',room:'MB 03',type:'Lecture'},
+    {s:'10:00',e:'13:00',u:'TMC4311',room:'MB 16',type:'Lecture'},
+    {s:'14:00',e:'17:00',u:'TEE4341',room:'MB 03',type:'Lecture'}],
+ 
+ 2:[{s:'07:00',e:'10:00',u:'NIL2027',room:'HOME',type:'HOME'},
+    {s:'10:00',e:'13:00',u:'TMC4311',room:'FET 108',type:'Lecture'},
+    {s:'14:00',e:'17:00',u:'TMC4311',room:'LAB',type:'Practical'}],
+ 
+ 3:[{s:'07:00',e:'10:00',u:'TMC 4319',room:'FET 109',type:'Lecture'},
+    {s:'14:00',e:'16:00',u:'TMC 4317',room:'MB 02',type:'Lecture',status:'moved',note:'Moved to Fri 14:00–16:00, Room MB 02'},
+    {s:'16:00',e:'18:00',u:'TMC4301',room:'LAB',type:'Practical'}],
+ 
+ 4:[{s:'07:00',e:'10:00',u:'TMC4315',room:'LAB',type:'Lecture'},
+    {s:'11:00',e:'13:00',u:'DCS2206',room:'Lab 4',type:'Practical'},
+    {s:'14:00',e:'17:00',u:'DCS2205',room:'Lab 1',type:'Practical'}],
+ 
+ 5:[{s:'07:00',e:'10:00',u:'NIL2027',room:'HOME',type:'CAT'},
+    {s:'11:00',e:'13:00',u:'DCS2201',room:'B12',type:'Lecture'},
+    {s:'14:00',e:'16:00',u:'DCS2202',room:'A2',type:'Lecture',note:'Rescheduled from Wed'}],
 };
+
 let TT=DB.get('tt',null); if(!TT){TT=TT_BASE;DB.set('tt',TT);}
 const ANN=[
  {id:'a1',t:'DCS 2204 Discrete Maths CAT on Friday',b:'The DCS 2204 CAT will be held this Friday at 09:00 in Room B8 as scheduled on the timetable. It covers weeks 1–5 (logic, sets, relations, combinatorics). Bring your student ID — no ID, no entry.',cat:'Exam',d:0,pin:true,by:'Faith Wanjiru'},
